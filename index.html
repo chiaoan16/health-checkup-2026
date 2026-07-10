@@ -1,4 +1,3 @@
-
 <style>
   :root{
     --navy:#16283F;
@@ -60,6 +59,7 @@
   .addon-item-name{color:var(--text);}
   .addon-note-red{color:var(--alert);font-size:11px;line-height:1.5;}
   .addon-note-blue{color:#2E6B8F;font-size:11px;line-height:1.5;}
+  .addon-desc{color:#0000FF;font-size:11px;line-height:1.5;}
   .addon-special{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;}
   .addon-special select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit;}
   .addon-price{color:var(--teal-deep);font-size:12.5px;white-space:nowrap;font-weight:600;padding-top:1px;}
@@ -146,7 +146,7 @@
         <div class="field"><label>身分證字號<span class="req">*</span></label><input type="text" id="empIdNumber" placeholder="A123456789"></div>
       </div>
       <div class="field">
-        <label>健檢方案<span class="req">*</span><a class="plan-link" href="https://drive.google.com/file/d/1NaNsivbSo4E06AJkGJnc9bltvqwopGMK/view?usp=drive_link" target="_blank" rel="noopener">方案查看</a></label>
+        <label>健檢方案<span class="req">*</span><a class="plan-link" href="https://drive.google.com/file/d/1NaNsivbSo4E06AJkGJnc9bltvqwopGMK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">方案查看</a></label>
         <select id="empPackage">
           <option value="">請選擇</option>
           <option>胃鏡/碳十三方案</option>
@@ -199,7 +199,7 @@
     </div>
 
     <div class="card">
-      <div class="section-title"><span class="dot"></span>加選項目（自費，可複選，非必填）</div>
+      <div class="section-title"><span class="dot"></span>加選項目（自費，可複選，非必填）<a class="plan-link" href="https://drive.google.com/file/d/1YX6-ytV7IaivJEqiF58slzWbNEzbLPkG/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">詳細說明</a></div>
       <div id="empAddonWrap"></div>
     </div>
 
@@ -244,30 +244,30 @@ function getGenderFromId(id){
 
 const ADDON_CATEGORIES = [
   { name:'肺部檢查', items:[
-    ['胸部X光-左側面', 288],['肺功能檢查', 280]
+    ['胸部X光-左側面', 288, null, null, '篩檢肺部發炎、肺結核、肺腫瘤等'],['肺功能檢查', 280, null, null, '評估肺活量與呼吸道通暢程度']
   ]},
   { name:'心血管及代謝系統', items:[
-    ['飯前胰島素(AC Insulin)', 320, '有糖尿病家族史者、或之前飯前血糖異常者', 'red'],
-    ['脂蛋白(a)(Lp(a))', 480],['高敏感性C反應蛋白(hs-CRP)', 240],
-    ['糖化血色素(Hemoglobin A1c)', 240],['同型半胱氨酸(Homocysteine)', 640],['前腦排鈉利尿鉎(Pro BNP)', 1440],
-    ['甲狀腺刺激素(TSH)', 360],['游離甲狀腺素(Free T4)', 400],['三碘甲狀腺素(T3)', 360],['甲狀腺素(T4)', 360],
-    ['甲狀腺超音波(Thyroid ECHO)', 1200, '從未做過此項目，曾被醫師觸診甲狀腺腫大者、甲狀腺抽血功能異常者', 'red'],
-    ['心臟超音波(2-D ECHO of Heart)', 2800, '適合有心血管家族史、從未做過此項、偶爾心悸、胸悶者', 'red'],
-    ['頸部動脈超音波', 1600, '排除維持同一姿勢，仍肩頸僵硬者', 'red'],
-    ['24小時連續性心電圖監測檢查', 3360],['7天連續性心電圖監測檢查', 7040],['周邊動脈硬化評估', 960],
-    ['全身體脂肪分析(DXA method)', 960],
-    ['皮質素(cortisol)', 400, '需8點前報到', 'red'],
-    ['硫酸脫氫表雄酮(DHEA-S)', 400],['緻密低密度脂蛋白-超壞膽固醇(sdLDL)', 1200]
+    ['飯前胰島素(AC Insulin)', 320, '有糖尿病家族史者、或之前飯前血糖異常者', 'red', '評估胰島素分泌量'],
+    ['脂蛋白(a)(Lp(a))', 480, null, null, '心血管、腦血管疾病風險指標'],['高敏感性C反應蛋白(hs-CRP)', 240, null, null, '評估心血管疾病風險'],
+    ['糖化血色素(Hemoglobin A1c)', 240, null, null, '了解近期血糖控制狀況'],['同型半胱氨酸(Homocysteine)', 640, null, null, '評估心血管疾病風險'],['前腦排鈉利尿鉎(Pro BNP)', 1440, null, null, '心臟衰竭的早期指標'],
+    ['甲狀腺刺激素(TSH)', 360, null, null, '評估甲狀腺是否亢進或低下'],['游離甲狀腺素(Free T4)', 400, null, null, '評估甲狀腺功能'],['三碘甲狀腺素(T3)', 360, null, null, '評估甲狀腺功能'],['甲狀腺素(T4)', 360, null, null, '評估甲狀腺功能'],
+    ['甲狀腺超音波(Thyroid ECHO)', 1200, '從未做過此項目，曾被醫師觸診甲狀腺腫大者、甲狀腺抽血功能異常者', 'red', '了解甲狀腺是否腫大或有腫瘤'],
+    ['心臟超音波(2-D ECHO of Heart)', 2800, '適合有心血管家族史、從未做過此項、偶爾心悸、胸悶者', 'red', '了解心輸出量及心臟瓣膜結構'],
+    ['頸部動脈超音波', 1600, '排除維持同一姿勢，仍肩頸僵硬者', 'red', '評估頸動脈硬化、狹窄狀況'],
+    ['24小時連續性心電圖監測檢查', 3360, null, null, '連續記錄心電圖，評估心臟疾病'],['7天連續性心電圖監測檢查', 7040, null, null, '連續7天記錄心電圖，評估心臟疾病'],['周邊動脈硬化評估', 960, null, null, '評估全身血管硬化及阻塞程度'],
+    ['全身體脂肪分析(DXA method)', 960, null, null, '了解全身體脂肪分布情形'],
+    ['皮質素(cortisol)', 400, '需8點前報到', 'red', '評估壓力荷爾蒙平衡狀況'],
+    ['硫酸脫氫表雄酮(DHEA-S)', 400, null, null, '荷爾蒙相關指標評估'],['緻密低密度脂蛋白-超壞膽固醇(sdLDL)', 1200, null, null, '心血管疾病風險關鍵因子']
   ]},
   { name:'消化系統', items:[
-    ['B型肝炎核心抗體(Anti-HBc)', 320],['B型肝炎表面抗原(HBsAg)', 240],['B型肝炎表面抗體(Anti-HBs)', 320],
-    ['C型肝炎抗體測定(Anti-HCV)', 360],
-    ['A型肝炎抗體IgM', 400, '經常出差者，建議供膳人員可加選', 'red'],
-    ['A型肝炎抗體IgG', 280, '經常出差者', 'red'],
-    ['糞便免疫法潛血檢查', 144],['脂脢(Lipase)', 200],['上腹部超音波', 1200],['碳-13幽門桿菌呼氣試驗', 1200],
-    ['胃蛋白酶原', 960, '服用抗生素者不適用', 'red'],
-    ['NBI有感胃鏡(Panendoscopy)', 2800, '發現異常時可依個人需求勾選切片或切除，但仍需由醫師依實際狀況評估其相關風險。魚油、銀杏、紅麴、納豆激酶、人蔘、抗凝血劑檢查前7日及檢查後3日(共10日)需停用。', 'red'],
-    ['大腸鏡暨AI偵測瘜肉系統-含代餐包', 5200, '發現異常時可依個人需求勾選切片或切除，其他衍生費用詳見內視鏡檢查同意書；※低渣檢查餐可縮短飲食控制天數，提升便利性', 'red']
+    ['B型肝炎核心抗體(Anti-HBc)', 320, null, null, '是否曾感染B型肝炎'],['B型肝炎表面抗原(HBsAg)', 240, null, null, '是否為B型肝炎帶原者'],['B型肝炎表面抗體(Anti-HBs)', 320, null, null, '是否有B型肝炎免疫力'],
+    ['C型肝炎抗體測定(Anti-HCV)', 360, null, null, '是否感染C型肝炎'],
+    ['A型肝炎抗體IgM', 400, '經常出差者，建議供膳人員可加選', 'red', '評估是否正感染A型肝炎'],
+    ['A型肝炎抗體IgG', 280, '經常出差者', 'red', '是否曾感染A肝、是否需注射疫苗'],
+    ['糞便免疫法潛血檢查', 144, null, null, '檢查腸胃道是否出血'],['脂脢(Lipase)', 200, null, null, '胰臟炎輔助診斷指標'],['上腹部超音波', 1200, null, null, '檢查肝膽胰脾腎是否異常'],['碳-13幽門桿菌呼氣試驗', 1200, null, null, '檢查胃部是否有幽門桿菌感染'],
+    ['胃蛋白酶原', 960, '服用抗生素者不適用', 'red', '評估慢性萎縮性胃炎相關指標'],
+    ['NBI有感胃鏡(Panendoscopy)', 2800, '發現異常時可依個人需求勾選切片或切除，但仍需由醫師依實際狀況評估其相關風險。魚油、銀杏、紅麴、納豆激酶、人蔘、抗凝血劑檢查前7日及檢查後3日(共10日)需停用。', 'red', '檢查食道、胃、十二指腸病灶'],
+    ['大腸鏡暨AI偵測瘜肉系統-含代餐包', 5200, '發現異常時可依個人需求勾選切片或切除，其他衍生費用詳見內視鏡檢查同意書；※低渣檢查餐可縮短飲食控制天數，提升便利性', 'red', '檢查大腸、直腸息肉腫瘤等病灶']
   ], special:{
       key:'消化系統-麻醉加購',
       label:'麻醉加購（靜脈注射麻醉，減輕內視鏡檢查不適）',
@@ -276,76 +276,76 @@ const ADDON_CATEGORIES = [
       options:[['不需要',0],['單項麻醉',4000],['雙項麻醉（同時執行胃鏡+大腸鏡者適用）',5800]]
   }},
   { name:'腎臟泌尿系統', items:[
-    ['微白蛋白+尿中肌酸酐(清晨中段尿)', 632],['電解質(Serum Electrolytes)', 288],['血型測試+RH因子', 152]
+    ['微白蛋白+尿中肌酸酐(清晨中段尿)', 632, null, null, '早期篩檢腎功能是否異常'],['電解質(Serum Electrolytes)', 288, null, null, '反應腎臟、內分泌狀況'],['血型測試+RH因子', 152, null, null, '檢測血型及RH因子']
   ]},
   { name:'血液系統', items:[
-    ['葡萄糖六磷酸脫氫脢(G6PD)', 240],['血紅素電泳', 240],['血清鐵和鐵結合總容量', 240],['鐵蛋白(Ferritin)', 320],
-    ['砷(As)', 800],['血中鉛(Lead)', 384],['汞(Hg)', 800]
+    ['葡萄糖六磷酸脫氫脢(G6PD)', 240, null, null, '蠶豆症篩檢'],['血紅素電泳', 240, null, null, '地中海型貧血篩檢'],['血清鐵和鐵結合總容量', 240, null, null, '貧血原因診斷參考'],['鐵蛋白(Ferritin)', 320, null, null, '貧血原因診斷參考'],
+    ['砷(As)', 800, null, null, '檢測體內重金屬濃度'],['血中鉛(Lead)', 384, null, null, '檢測體內重金屬濃度'],['汞(Hg)', 800, null, null, '檢測體內重金屬濃度']
   ]},
   { name:'腫瘤標記', items:[
-    ['神經特異烯醇酶(NSE)', 800],['CYFRA 21-1腫瘤標記', 800],['甲種胎兒蛋白(AFP)', 320],['癌胚胎抗原(CEA)', 480],
-    ['CA19-9', 480],['CA125腫瘤標記(女)', 480],['前列腺特異抗原(PSA)(男)', 400],['游離前列腺特異抗原(男)', 480],
-    ['攝護腺健康指標(男)', 2000],['CA153腫瘤標記(女)', 480],['絨毛膜促性腺激素(β-HCG)', 400],
-    ['鱗狀細胞癌抗原(SCC antigen)', 640],
-    ['HE4卵巢癌腫瘤標記(女)', 960, '需與CA125腫瘤標記一起加選', 'red'],
-    ['EB病毒抗體', 400]
+    ['神經特異烯醇酶(NSE)', 800, null, null, '小細胞肺癌篩檢參考指標'],['CYFRA 21-1腫瘤標記', 800, null, null, '非小細胞肺癌篩檢參考指標'],['甲種胎兒蛋白(AFP)', 320, null, null, '肝癌篩檢參考指標'],['癌胚胎抗原(CEA)', 480, null, null, '大腸癌、消化道癌篩檢參考'],
+    ['CA19-9', 480, null, null, '胰臟癌、膽道癌篩檢參考'],['CA125腫瘤標記(女)', 480, null, null, '卵巢癌等女性生殖器癌篩檢參考'],['前列腺特異抗原(PSA)(男)', 400, null, null, '攝護腺病變篩檢參考指標'],['游離前列腺特異抗原(男)', 480, null, null, '攝護腺病變篩檢參考指標'],
+    ['攝護腺健康指標(男)', 2000, null, null, '前列腺癌風險評估重要指標'],['CA153腫瘤標記(女)', 480, null, null, '乳癌篩檢參考指標'],['絨毛膜促性腺激素(β-HCG)', 400, null, null, '絨毛膜癌篩檢參考指標'],
+    ['鱗狀細胞癌抗原(SCC antigen)', 640, null, null, '子宮頸癌、肺癌等篩檢參考'],
+    ['HE4卵巢癌腫瘤標記(女)', 960, '需與CA125腫瘤標記一起加選', 'red', '卵巢癌篩檢參考指標'],
+    ['EB病毒抗體', 400, null, null, '鼻咽癌高危險群篩檢']
   ]},
   { name:'婦科醫學', items:[
-    ['新柏式超薄抹片', 1200, '曾有過性行為者', 'red'],
-    ['子宮頸抹片檢查', 360, '曾有過性行為者', 'red'],
-    ['婦科超音波', 800, '從未做過此項者、之前做有異常者、MC量大者', 'red'],
-    ['人類乳突病毒檢查(HPV)', 1760, '曾有過性行為、之前抹片異常者', 'red'],
-    ['抗穆勒氏管荷爾蒙(AMH)', 1280]
+    ['新柏式超薄抹片', 1200, '曾有過性行為者', 'red', '精確篩檢子宮頸細胞病變'],
+    ['子宮頸抹片檢查', 360, '曾有過性行為者', 'red', '篩檢子宮頸細胞是否病變'],
+    ['婦科超音波', 800, '從未做過此項者、之前做有異常者、MC量大者', 'red', '檢查子宮或卵巢結構異常'],
+    ['人類乳突病毒檢查(HPV)', 1760, '曾有過性行為、之前抹片異常者', 'red', '評估子宮頸癌感染風險'],
+    ['抗穆勒氏管荷爾蒙(AMH)', 1280, null, null, '評估卵巢功能']
   ]},
   { name:'女性乳房檢查', items:[
-    ['乳房攝影(適合40歲以上)', 1600, '台南中心無', 'blue'],
-    ['乳房超音波', 1600, '從未做過此項者、有乳癌家族史者', 'red'],
-    ['3D乳房斷層攝影(適合40歲以上)', 3600, '台南中心無', 'blue']
+    ['乳房攝影(適合40歲以上)', 1600, '台南中心無', 'blue', 'X光篩檢乳房鈣化、腫瘤'],
+    ['乳房超音波', 1600, '從未做過此項者、有乳癌家族史者', 'red', '超音波檢查乳房腫瘤、囊腫'],
+    ['3D乳房斷層攝影(適合40歲以上)', 3600, '台南中心無', 'blue', '多角度攝影提升乳房判讀準確率']
   ]},
   { name:'男性醫學', items:[
-    ['精蟲分析', 1850, '※檢查地點為國泰綜合醫院', 'blue'],
-    ['睪丸素酮(Testosterone)', 480],
-    ['前列腺超音波', 1560, '建議50歲以上；侵入性-一個月一天，限敦南', 'red']
+    ['精蟲分析', 1850, '※檢查地點為國泰綜合醫院', 'blue', '了解精蟲數量及活動力'],
+    ['睪丸素酮(Testosterone)', 480, null, null, '評估男性荷爾蒙功能'],
+    ['前列腺超音波', 1560, '建議50歲以上；侵入性-一個月一天，限敦南', 'red', '檢查攝護腺是否肥大或有腫瘤']
   ]},
   { name:'神經系統', items:[
-    ['自律神經檢查', 1120]
+    ['自律神經檢查', 1120, null, null, '評估自律神經功能與壓力指數']
   ]},
   { name:'脊椎骨骼系統', items:[
-    ['頸部X光', 480, '低頭族', 'red'],
-    ['頸椎X光-正面及側面', 720, '低頭族', 'red'],
-    ['雙膝X光', 640],
-    ['腹部&腰薦椎X光', 640, '長期久坐、久站、姿勢不良、彎腰駝背者', 'red'],
-    ['左髖關節骨質密度檢查(單部位)', 800],['右髖關節骨質密度檢查(雙部位)', 1440],['腰椎骨質密度檢查(三部位)', 2000],
-    ['骨鈣素(N-MID Osteocalcin)', 560]
+    ['頸部X光', 480, '低頭族', 'red', '檢查頸椎有無骨刺、退化'],
+    ['頸椎X光-正面及側面', 720, '低頭族', 'red', '檢查頸椎有無骨刺、滑脫'],
+    ['雙膝X光', 640, null, null, '檢查膝關節有無退化性病變'],
+    ['腹部&腰薦椎X光', 640, '長期久坐、久站、姿勢不良、彎腰駝背者', 'red', '評估腰椎、骨盆、髖關節狀況'],
+    ['左髖關節骨質密度檢查(單部位)', 800, null, null, '評估骨質疏鬆狀況'],['右髖關節骨質密度檢查(雙部位)', 1440, null, null, '評估骨質疏鬆狀況'],['腰椎骨質密度檢查(三部位)', 2000, null, null, '評估骨質疏鬆狀況'],
+    ['骨鈣素(N-MID Osteocalcin)', 560, null, null, '評估骨質疏鬆前兆指標']
   ]},
   { name:'風濕免疫系統', items:[
-    ['抗細胞核抗體(ANA)', 400],['類風濕性關節炎因子(RA factor)', 240],['全免疫球蛋白E定量(Total IgE)', 320]
+    ['抗細胞核抗體(ANA)', 400, null, null, '自體免疫相關篩檢'],['類風濕性關節炎因子(RA factor)', 240, null, null, '類風濕性關節炎評估'],['全免疫球蛋白E定量(Total IgE)', 320, null, null, '評估是否有過敏情形']
   ]},
   { name:'感染檢驗', items:[
-    ['人類免疫缺乏病毒抗體(Anti-HIV)', 320],['Widal test傷寒', 240],['梅毒血清(STS)', 80],
-    ['水痘抗體IgG', 280],['德國麻疹抗體篩檢', 240],['糞便培養(含傷寒檢測)', 400]
+    ['人類免疫缺乏病毒抗體(Anti-HIV)', 320, null, null, '愛滋病毒初步篩檢'],['Widal test傷寒', 240, null, null, '傷寒等感染疾病評估'],['梅毒血清(STS)', 80, null, null, '梅毒初步篩檢'],
+    ['水痘抗體IgG', 280, null, null, '評估水痘抗體及疫苗接種需求'],['德國麻疹抗體篩檢', 240, null, null, '評估麻疹抗體及疫苗接種需求'],['糞便培養(含傷寒檢測)', 400, null, null, '傷寒等感染疾病評估']
   ]},
   { name:'眼科檢查', items:[
-    ['眼底斷層掃瞄(OCT)', 1200, '3C族適用', 'blue'],
-    ['眼底攝影', 800, '限台南中心', 'blue'],
-    ['眼科醫師檢查(不含眼壓)', 640, '新竹、台南中心無；3C族特定日期限敦南/內湖週四', 'red']
+    ['眼底斷層掃瞄(OCT)', 1200, '3C族適用', 'blue', '檢查黃斑部、視網膜、視神經'],
+    ['眼底攝影', 800, '限台南中心', 'blue', '檢測視網膜、黃斑部等病變'],
+    ['眼科醫師檢查(不含眼壓)', 640, '新竹、台南中心無；3C族特定日期限敦南/內湖週四', 'red', '檢測眼球內部結構是否異常']
   ]},
   { name:'營養素與礦物質', items:[
-    ['維生素D', 640],['維生素A', 800],['維生素E', 800],['鋅(Zinc)', 320],
-    ['維生素B12', 480],['葉酸(Folic acid)', 480],['輔酵素(CoQ10)', 640]
+    ['維生素D', 640, null, null, '評估鈣磷恆定及缺乏情形'],['維生素A', 800, null, null, '評估視覺相關營養缺乏情形'],['維生素E', 800, null, null, '評估抗氧化營養缺乏情形'],['鋅(Zinc)', 320, null, null, '評估微量礦物質狀況'],
+    ['維生素B12', 480, null, null, '評估貧血及神經系統風險'],['葉酸(Folic acid)', 480, null, null, '評估貧血風險'],['輔酵素(CoQ10)', 640, null, null, '提供細胞能量與抗氧化保護']
   ]},
   { name:'基因檢測', items:[
-    ['常見癌症基因檢測(男/女，單項)', 8000],['代謝症候群基因檢測(單項)', 8000],['退化性疾病基因檢測(單項)', 8000]
+    ['常見癌症基因檢測(男/女，單項)', 8000, null, null, '9項常見癌症基因風險評估'],['代謝症候群基因檢測(單項)', 8000, null, null, '中風、高血壓、糖尿病等風險評估'],['退化性疾病基因檢測(單項)', 8000, null, null, '失智症、帕金森氏症風險評估']
   ], note:'★以上基因檢測如同時加選2項為$12,000、3項為$16,000（非單項金額相加），實際折扣金額請洽人資部確認', noteColor:'red'},
   { name:'影像醫學', items:[
-    ['低劑量肺部電腦斷層', 6500, '有肺癌家族史、久咳者、之前做胸部X光有異常者(台北若有指定640CT請事先告知)', 'red'],
-    ['冠狀動脈鈣化積分電腦斷層', 6500, '裝心臟支架者不適用', 'red'],
-    ['640切心臟冠狀動脈電腦斷層造影', 25000, '欲了解心肌梗塞問題適用，適合三高族群；※須施打顯影劑', 'red'],
-    ['單部位核磁共振(MRI)', 10000],
-    ['腦部&腦頸動脈磁振造影', 22000, '欲了解腦中風、腦溢血者，適合三高族群；※須施打顯影劑', 'red'],
-    ['全身磁振造影&肺部電腦斷層檢查', 42000],
-    ['全身及腦頸動脈磁振造影&低劑量肺部電腦斷層', 48000, '※須施打顯影劑', 'red'],
-    ['全身正子/電腦斷層(PET/CT)', 33000]
+    ['低劑量肺部電腦斷層', 6500, '有肺癌家族史、久咳者、之前做胸部X光有異常者(台北若有指定640CT請事先告知)', 'red', '精確檢查肺部腫瘤、發炎病變'],
+    ['冠狀動脈鈣化積分電腦斷層', 6500, '裝心臟支架者不適用', 'red', '評估心肌梗塞風險'],
+    ['640切心臟冠狀動脈電腦斷層造影', 25000, '欲了解心肌梗塞問題適用，適合三高族群；※須施打顯影劑', 'red', '3D呈現冠狀動脈狀況'],
+    ['單部位核磁共振(MRI)', 10000, null, null, '檢查單一部位病變'],
+    ['腦部&腦頸動脈磁振造影', 22000, '欲了解腦中風、腦溢血者，適合三高族群；※須施打顯影劑', 'red', '評估腦血管與腦部病變'],
+    ['全身磁振造影&肺部電腦斷層檢查', 42000, null, null, '全身性腫瘤、病變篩檢'],
+    ['全身及腦頸動脈磁振造影&低劑量肺部電腦斷層', 48000, '※須施打顯影劑', 'red', '全身及腦血管病變篩檢'],
+    ['全身正子/電腦斷層(PET/CT)', 33000, null, null, '篩檢全身有無癌症發生']
   ]}
 ];
 
@@ -361,6 +361,7 @@ function addonAccordionHtml(){
               <input type="checkbox" class="addon-check" data-name="${it[0]}" data-price="${it[1]}">
               <span class="addon-item-text">
                 <span class="addon-item-name">${it[0]}</span>
+                ${it[4] ? `<span class="addon-desc">${it[4]}</span>` : ''}
                 ${it[2] ? `<span class="addon-note-${it[3]||'red'}">${it[2]}</span>` : ''}
               </span>
             </label>
@@ -476,7 +477,7 @@ function addDependentRow(){
       <div class="field"><label>聯絡電話</label><input type="tel" class="dep-phone"></div>
       <div class="field"><label>身分證字號<span class="req">*</span></label><input type="text" class="dep-idnumber" placeholder="A123456789"></div>
     </div>
-    <div class="field"><label>健檢方案<a class="plan-link" href="https://drive.google.com/file/d/1NaNsivbSo4E06AJkGJnc9bltvqwopGMK/view?usp=drive_link" target="_blank" rel="noopener">方案查看</a></label>
+    <div class="field"><label>健檢方案<a class="plan-link" href="https://drive.google.com/file/d/1NaNsivbSo4E06AJkGJnc9bltvqwopGMK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">方案查看</a></label>
       <select class="dep-pkg"><option value="">請選擇</option>${PKG_OPTIONS.map(p=>`<option>${p}</option>`).join('')}</select>
     </div>
     <div class="field dep-suboption-wrap" style="display:none;">
@@ -514,12 +515,12 @@ function addDependentRow(){
     </div>
     <div class="field"><label>備註</label><textarea class="dep-note" placeholder="特殊需求、過往病史提醒等（選填）"></textarea></div>
     <div class="field"><label>健檢日期（請選 3 個優先日期）</label></div>
-    <div class="row3 dep-date-wrap">
+    <div class="row3 dep-date-wrap" style="margin-bottom:16px;">
       ${dateSelectHtml('dep-date-select')}
       ${dateSelectHtml('dep-date-select')}
       ${dateSelectHtml('dep-date-select')}
     </div>
-    <div class="field"><label>加選項目（自費，可複選，非必填）</label></div>
+    <div class="field" style="margin-top:6px;"><label>加選項目（自費，可複選，非必填）<a class="plan-link" href="https://drive.google.com/file/d/1YX6-ytV7IaivJEqiF58slzWbNEzbLPkG/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">詳細說明</a></label></div>
     <div class="dep-addon-wrap"></div>`;
   el.querySelector('.remove-btn').onclick = () => { el.remove(); renumberDeps(); };
   const depPkgSel = el.querySelector('.dep-pkg');
