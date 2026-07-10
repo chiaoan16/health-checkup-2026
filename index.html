@@ -121,7 +121,7 @@
     <p>又到了我們一年一度的健康檢查時間☺</p>
     <p>麻煩大家有耐心地將登記表登記完成喔！</p>
     <p><b>有眷屬需報名的人，記得最下方眷屬的區域也要填寫喲！</b></p>
-    <p><b>有任何問題，請洽人資部喔！</b><br><b>展旺-Joann；遠鑫-Mia</b></p>
+    <p><b>有任何問題，請洽人資部喔！</b><br><b>展旺/毛毛蟲-Joann；遠鑫-Mia</b></p>
   </div>
 
   <div id="tab-form">
@@ -199,8 +199,8 @@
     </div>
 
     <div class="card">
-      <div class="section-title"><span class="dot"></span>加選項目（自費，可複選，非必填）<a class="plan-link" href="https://drive.google.com/file/d/1YX6-ytV7IaivJEqiF58slzWbNEzbLPkG/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">詳細說明</a></div>
-      <div id="empAddonWrap"></div>
+      <div class="section-title" id="empAddonToggle" style="cursor:pointer;"><span class="dot"></span>加選項目（自費，可複選，非必填）<a class="plan-link" href="https://drive.google.com/file/d/1YX6-ytV7IaivJEqiF58slzWbNEzbLPkG/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); event.stopPropagation(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">詳細說明</a><span class="addon-toggle-arrow" style="margin-left:auto;color:var(--teal-deep);font-size:12px;font-family:inherit;font-weight:600;">▶ 展開</span></div>
+      <div id="empAddonWrap" style="display:none;margin-top:14px;"></div>
     </div>
 
     <div class="card">
@@ -520,8 +520,8 @@ function addDependentRow(){
       ${dateSelectHtml('dep-date-select')}
       ${dateSelectHtml('dep-date-select')}
     </div>
-    <div class="field" style="margin-top:6px;"><label>加選項目（自費，可複選，非必填）<a class="plan-link" href="https://drive.google.com/file/d/1YX6-ytV7IaivJEqiF58slzWbNEzbLPkG/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">詳細說明</a></label></div>
-    <div class="dep-addon-wrap"></div>`;
+    <div class="field" style="margin-top:6px;"><label class="dep-addon-toggle" style="cursor:pointer;display:flex;align-items:center;gap:8px;">加選項目（自費，可複選，非必填）<a class="plan-link" href="https://drive.google.com/file/d/1YX6-ytV7IaivJEqiF58slzWbNEzbLPkG/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); event.stopPropagation(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">詳細說明</a><span class="addon-toggle-arrow" style="margin-left:auto;color:var(--teal-deep);font-size:12px;font-weight:600;">▶ 展開</span></label></div>
+    <div class="dep-addon-wrap" style="display:none;margin-top:10px;"></div>`;
   el.querySelector('.remove-btn').onclick = () => { el.remove(); renumberDeps(); };
   const depPkgSel = el.querySelector('.dep-pkg');
   const depSubWrap = el.querySelector('.dep-suboption-wrap');
@@ -572,6 +572,13 @@ function addDependentRow(){
   const depAddonWrap = el.querySelector('.dep-addon-wrap');
   depAddonWrap.innerHTML = addonAccordionHtml();
   setupAddonAccordion(depAddonWrap);
+  const depAddonToggle = el.querySelector('.dep-addon-toggle');
+  depAddonToggle.onclick = () => {
+    const arrow = depAddonToggle.querySelector('.addon-toggle-arrow');
+    const isHidden = depAddonWrap.style.display === 'none';
+    depAddonWrap.style.display = isHidden ? 'block' : 'none';
+    arrow.textContent = isHidden ? '▼ 收合' : '▶ 展開';
+  };
 }
 function renumberDeps(){
   document.querySelectorAll('.dep-card').forEach((card,i)=>{
@@ -591,6 +598,14 @@ function updateEmpFemaleVisibility(){
   }
 }
 document.getElementById('empIdNumber').addEventListener('input', updateEmpFemaleVisibility);
+
+document.getElementById('empAddonToggle').onclick = () => {
+  const wrap = document.getElementById('empAddonWrap');
+  const arrow = document.querySelector('#empAddonToggle .addon-toggle-arrow');
+  const isHidden = wrap.style.display === 'none';
+  wrap.style.display = isHidden ? 'block' : 'none';
+  arrow.textContent = isHidden ? '▼ 收合' : '▶ 展開';
+};
 document.getElementById('empFemaleChoice').onchange = () => {
   const val = document.getElementById('empFemaleChoice').value;
   document.getElementById('empPapSmearHint').style.display =
@@ -746,6 +761,8 @@ async function submitForm(){
     document.getElementById('empPapSmearHint').style.display = 'none';
     document.getElementById('empAddonWrap').innerHTML = addonAccordionHtml();
     setupAddonAccordion(document.getElementById('empAddonWrap'));
+    document.getElementById('empAddonWrap').style.display = 'none';
+    document.querySelector('#empAddonToggle .addon-toggle-arrow').textContent = '▶ 展開';
     document.getElementById('depList').innerHTML = '';
     renderEmpDateTrio();
     window.scrollTo({top:0, behavior:'smooth'});
