@@ -748,7 +748,6 @@ async function submitForm(){
     setupAddonAccordion(document.getElementById('empAddonWrap'));
     document.getElementById('depList').innerHTML = '';
     renderEmpDateTrio();
-    addDependentRow();
     window.scrollTo({top:0, behavior:'smooth'});
   }catch(e){
     hint.textContent = '送出失敗，請稍後再試（' + e.message + '）';
@@ -765,7 +764,6 @@ async function initForm(){
   renderEmpDateTrio();
   document.getElementById('empAddonWrap').innerHTML = addonAccordionHtml();
   setupAddonAccordion(document.getElementById('empAddonWrap'));
-  addDependentRow();
 }
 initForm();
 </script>
