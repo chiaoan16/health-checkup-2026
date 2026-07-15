@@ -89,8 +89,18 @@
   .btn-add{background:#EFF6F3;color:var(--teal-deep);border:1px solid #D3E6DE;width:100%;padding:10px;border-radius:9px;font-size:13.5px;cursor:pointer;}
   .btn:disabled{opacity:.5;cursor:not-allowed;}
 
-  .actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px;}
+  .actions{display:flex;justify-content:center;align-items:center;margin-top:22px;}
   .hint{font-size:12px;color:var(--text-soft);}
+  #toastBox{
+    position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-16px);
+    max-width:min(90%,480px);padding:14px 20px;border-radius:12px;
+    font-size:14px;font-weight:600;text-align:center;line-height:1.5;z-index:9999;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+    box-shadow:0 10px 28px rgba(22,40,63,.18);
+  }
+  #toastBox.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  #toastBox.toast-error{background:#FBEAE8;color:var(--alert);border:1px solid #F0C6C0;}
+  #toastBox.toast-success{background:#EFF6F3;color:var(--teal-deep);border:1px solid #CFE6DB;}
 
   .success{background:#EFF6F3;border:1px solid #CFE6DB;color:var(--teal-deep);padding:14px 16px;border-radius:10px;font-size:14px;margin-bottom:18px;}
 
@@ -125,13 +135,21 @@
   </div>
 
   <div id="tab-form">
-    <div id="successMsg" class="success" style="display:none;">✓ 已收到您的報名資料，感謝填寫！</div>
+
+    <div class="card" id="onlyDepCard" style="background:#FFF7ED;border-color:#F0DFC0;">
+      <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:0;font-size:14px;color:var(--navy);font-weight:600;">
+        <input type="checkbox" id="onlyDepMode" style="width:auto;margin-top:3px;flex-shrink:0;">
+        <span>我本人已經報名過健檢，這次只是要幫眷屬補登記
+          <span class="hint" style="display:block;font-weight:400;margin-top:4px;">勾選後，只需要填寫「中文姓名」方便核對身分，其餘本人資料與健檢方案、日期、加選項目欄位都會隱藏，不需填寫；請務必完整填寫下方眷屬資訊。</span>
+        </span>
+      </label>
+    </div>
 
     <div class="card">
       <div class="section-title"><span class="dot"></span>同仁本人資料</div>
       <div class="row2">
         <div class="field"><label>中文姓名<span class="req">*</span></label><input type="text" id="empName"></div>
-        <div class="field"><label>所屬公司<span class="req">*</span></label>
+        <div class="field" id="empCompanyField"><label>所屬公司<span class="req">*</span></label>
           <select id="empCompany">
             <option value="">請選擇</option>
             <option>展旺</option>
@@ -140,11 +158,12 @@
           </select>
         </div>
       </div>
-      <div class="row3">
+      <div class="row3" id="empIdRow">
         <div class="field"><label>聯絡電話<span class="req">*</span></label><input type="tel" id="empPhone"></div>
         <div class="field"><label>出生年月日</label><input type="date" id="empBirth"></div>
         <div class="field"><label>身分證字號<span class="req">*</span></label><input type="text" id="empIdNumber" placeholder="A123456789"></div>
       </div>
+      <div id="empHealthFieldsWrap">
       <div class="field">
         <label>健檢方案<span class="req">*</span><a class="plan-link" href="https://drive.google.com/file/d/1NaNsivbSo4E06AJkGJnc9bltvqwopGMK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">方案查看</a></label>
         <select id="empPackage">
@@ -190,15 +209,35 @@
         </select>
         <div class="addon-note-red" id="empPapSmearHint" style="display:none;margin-top:8px;">※子宮頸抹片檢查(Pap smear) 如不檢查，視同放棄</div>
       </div>
+      <div class="row2">
+        <div class="field"><label>健檢衣服尺寸<span class="req">*</span></label>
+          <select id="empClothesSize">
+            <option value="">請選擇</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>2XL</option>
+            <option>3XL</option>
+          </select>
+        </div>
+        <div class="field"><label>餐點<span class="req">*</span></label>
+          <select id="empMeal">
+            <option value="">請選擇</option>
+            <option>中式</option>
+            <option>西式</option>
+          </select>
+        </div>
+      </div>
       <div class="field"><label>備註</label><textarea id="empNote" placeholder="特殊需求、過往病史提醒等（選填）"></textarea></div>
+      </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="empDateCard">
       <div class="section-title"><span class="dot"></span>健檢日期（請選 3 個您方便的日期，依優先順序協調安排，每個日期上限 20 人）</div>
       <div class="row3" id="empDateWrap"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="empAddonCard">
       <div class="section-title" id="empAddonToggle" style="cursor:pointer;"><span class="dot"></span>加選項目（自費，可複選，非必填）<a class="plan-link" href="https://drive.google.com/file/d/1YX6-ytV7IaivJEqiF58slzWbNEzbLPkG/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); event.stopPropagation(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">詳細說明</a><span class="addon-toggle-arrow" style="margin-left:auto;color:var(--teal-deep);font-size:12px;font-family:inherit;font-weight:600;">▶ 展開</span></div>
       <div id="empAddonWrap" style="display:none;margin-top:14px;"></div>
     </div>
@@ -210,7 +249,6 @@
     </div>
 
     <div class="actions">
-      <span class="hint" id="formHint"></span>
       <button class="btn btn-primary" id="submitBtn">送出報名</button>
     </div>
   </div>
@@ -220,6 +258,22 @@
 <script>
 // ★★★ 請將下面換成妳部署 Google Apps Script 後拿到的 Web App 網址 ★★★
 const GAS_URL = "https://script.google.com/macros/s/AKfycbyWlKxrjzZ_9QefelmSUtBoBzS3XbZ8GR_0-S2smy3FSGBGIazwDzi-p6xgszYG0Y6M/exec";
+
+function showToast(msg, type){
+  const existing = document.getElementById('toastBox');
+  if(existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.id = 'toastBox';
+  toast.className = type === 'success' ? 'toast-success' : 'toast-error';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  requestAnimationFrame(()=>{ requestAnimationFrame(()=> toast.classList.add('show')); });
+  const duration = type === 'success' ? 3200 : 4500;
+  setTimeout(()=>{
+    toast.classList.remove('show');
+    setTimeout(()=>{ if(toast.parentNode) toast.remove(); }, 300);
+  }, duration);
+}
 
 const REL_OPTIONS = ["配偶","子女","父母","其他"];
 const PKG_OPTIONS = ["胃鏡/碳十三方案","精選方案"];
@@ -513,6 +567,25 @@ function addDependentRow(){
       </select>
       <div class="addon-note-red dep-pap-hint" style="display:none;margin-top:8px;">※子宮頸抹片檢查(Pap smear) 如不檢查，視同放棄</div>
     </div>
+    <div class="row2">
+      <div class="field"><label>健檢衣服尺寸<span class="req">*</span></label>
+        <select class="dep-clothes-size">
+          <option value="">請選擇</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>2XL</option>
+          <option>3XL</option>
+        </select>
+      </div>
+      <div class="field"><label>餐點<span class="req">*</span></label>
+        <select class="dep-meal">
+          <option value="">請選擇</option>
+          <option>中式</option>
+          <option>西式</option>
+        </select>
+      </div>
+    </div>
     <div class="field"><label>備註</label><textarea class="dep-note" placeholder="特殊需求、過往病史提醒等（選填）"></textarea></div>
     <div class="field"><label>健檢日期（請選 3 個優先日期）</label></div>
     <div class="row3 dep-date-wrap" style="margin-bottom:16px;">
@@ -599,6 +672,15 @@ function updateEmpFemaleVisibility(){
 }
 document.getElementById('empIdNumber').addEventListener('input', updateEmpFemaleVisibility);
 
+document.getElementById('onlyDepMode').onchange = function(){
+  const checked = this.checked;
+  document.getElementById('empCompanyField').style.display = checked ? 'none' : 'block';
+  document.getElementById('empIdRow').style.display = checked ? 'none' : 'grid';
+  document.getElementById('empHealthFieldsWrap').style.display = checked ? 'none' : 'block';
+  document.getElementById('empDateCard').style.display = checked ? 'none' : 'block';
+  document.getElementById('empAddonCard').style.display = checked ? 'none' : 'block';
+};
+
 document.getElementById('empAddonToggle').onclick = () => {
   const wrap = document.getElementById('empAddonWrap');
   const arrow = document.querySelector('#empAddonToggle .addon-toggle-arrow');
@@ -649,6 +731,8 @@ function collectDependents(){
     premiumChoice: card.querySelector('.dep-premium').value,
     femaleChoice: card.querySelector('.dep-female').value,
     phone: card.querySelector('.dep-phone').value.trim(),
+    clothesSize: card.querySelector('.dep-clothes-size').value,
+    meal: card.querySelector('.dep-meal').value,
     note: card.querySelector('.dep-note').value.trim(),
     dates: [...card.querySelectorAll('.dep-date-select')].map(s=>s.value).filter(Boolean),
     addOns: collectAddons(card.querySelector('.dep-addon-wrap'))
@@ -656,69 +740,91 @@ function collectDependents(){
 }
 
 async function submitForm(){
+  const onlyDepMode = document.getElementById('onlyDepMode').checked;
   const name = document.getElementById('empName').value.trim();
   const company = document.getElementById('empCompany').value;
   const phone = document.getElementById('empPhone').value.trim();
   const pkg = document.getElementById('empPackage').value;
   const subOption = document.getElementById('empSubOption').value;
   const empDates = [...document.querySelectorAll('#empDateWrap .emp-date-select')].map(s=>s.value).filter(Boolean);
-  const hint = document.getElementById('formHint');
+  // 錯誤訊息一律透過 showToast 顯示
 
   const idNumber = document.getElementById('empIdNumber').value.trim();
-
-  if(!name || !company || !phone || !idNumber || !pkg || empDates.length < 3){
-    hint.textContent = '請填寫所有必填欄位（中文姓名、所屬公司、聯絡電話、身分證字號、健檢方案），並選滿 3 個健檢日期優先順序';
-    hint.style.color = 'var(--alert)';
-    return;
-  }
-  if(pkg === '胃鏡/碳十三方案' && !subOption){
-    hint.textContent = '選擇「胃鏡/碳十三方案」者，請選擇要做胃鏡或碳十三';
-    hint.style.color = 'var(--alert)';
-    return;
-  }
+  const clothesSize = document.getElementById('empClothesSize').value;
+  const meal = document.getElementById('empMeal').value;
   const premiumChoice = document.getElementById('empPremiumChoice').value;
-  if(pkg === '精選方案' && !premiumChoice){
-    hint.textContent = '選擇「精選方案」者，請從五個項目中選擇一項';
-    hint.style.color = 'var(--alert)';
-    return;
-  }
   const empGender = getGenderFromId(document.getElementById('empIdNumber').value);
   const femaleChoice = document.getElementById('empFemaleChoice').value;
-  if(pkg === '精選方案' && empGender === 'female' && !femaleChoice){
-    hint.textContent = '請選擇女性專屬項目（四選一）';
-    hint.style.color = 'var(--alert)';
-    return;
+
+  if(onlyDepMode){
+    if(!name){
+      showToast('請填寫中文姓名', 'error');
+      return;
+    }
+  }else{
+    if(!name || !company || !phone || !idNumber){
+      showToast('請填寫所有必填欄位（中文姓名、所屬公司、聯絡電話、身分證字號）', 'error');
+      return;
+    }
   }
-  if(new Set(empDates).size < empDates.length){
-    hint.textContent = '3 個健檢日期優先順序請勿重複選擇';
-    hint.style.color = 'var(--alert)';
-    return;
+
+  if(!onlyDepMode){
+    if(!pkg || !clothesSize || !meal || empDates.length < 3){
+      showToast('請填寫所有必填欄位（健檢方案、健檢衣服尺寸、餐點），並選滿 3 個健檢日期優先順序', 'error');
+      return;
+    }
+    if(pkg === '胃鏡/碳十三方案' && !subOption){
+      showToast('選擇「胃鏡/碳十三方案」者，請選擇要做胃鏡或碳十三', 'error');
+      return;
+    }
+    if(pkg === '精選方案' && !premiumChoice){
+      showToast('選擇「精選方案」者，請從五個項目中選擇一項', 'error');
+      return;
+    }
+    if(pkg === '精選方案' && empGender === 'female' && !femaleChoice){
+      showToast('請選擇女性專屬項目（四選一）', 'error');
+      return;
+    }
+    if(new Set(empDates).size < empDates.length){
+      showToast('3 個健檢日期優先順序請勿重複選擇', 'error');
+      return;
+    }
   }
-  hint.textContent = '';
+  // 所有驗證通過
 
   const dependents = collectDependents();
+  if(onlyDepMode && dependents.length === 0){
+    showToast('勾選了「只新增眷屬」，請至少新增一位眷屬資料', 'error');
+    return;
+  }
   const badIdDep = dependents.find(d => !d.idNumber);
   if(badIdDep){
-    hint.textContent = `眷屬「${badIdDep.name}」請填寫身分證字號`;
-    hint.style.color = 'var(--alert)';
+    showToast(`眷屬「${badIdDep.name}」請填寫身分證字號`, 'error');
     return;
   }
   const badDep = dependents.find(d => d.package === '胃鏡/碳十三方案' && !d.subOption);
   if(badDep){
-    hint.textContent = `眷屬「${badDep.name}」選擇了胃鏡/碳十三方案，請幫他選擇要做胃鏡或碳十三`;
-    hint.style.color = 'var(--alert)';
+    showToast(`眷屬「${badDep.name}」選擇了胃鏡/碳十三方案，請幫他選擇要做胃鏡或碳十三`, 'error');
     return;
   }
   const badPremiumDep = dependents.find(d => d.package === '精選方案' && !d.premiumChoice);
   if(badPremiumDep){
-    hint.textContent = `眷屬「${badPremiumDep.name}」選擇了精選方案，請幫他從五個項目中選擇一項`;
-    hint.style.color = 'var(--alert)';
+    showToast(`眷屬「${badPremiumDep.name}」選擇了精選方案，請幫他從五個項目中選擇一項`, 'error');
     return;
   }
   const badFemaleDep = dependents.find(d => d.package === '精選方案' && getGenderFromId(d.idNumber) === 'female' && !d.femaleChoice);
   if(badFemaleDep){
-    hint.textContent = `眷屬「${badFemaleDep.name}」為女性，請幫他選擇女性專屬項目（四選一）`;
-    hint.style.color = 'var(--alert)';
+    showToast(`眷屬「${badFemaleDep.name}」為女性，請幫他選擇女性專屬項目（四選一）`, 'error');
+    return;
+  }
+  const badClothesDep = dependents.find(d => !d.clothesSize);
+  if(badClothesDep){
+    showToast(`眷屬「${badClothesDep.name}」請選擇健檢衣服尺寸`, 'error');
+    return;
+  }
+  const badMealDep = dependents.find(d => !d.meal);
+  if(badMealDep){
+    showToast(`眷屬「${badMealDep.name}」請選擇餐點`, 'error');
     return;
   }
 
@@ -726,14 +832,17 @@ async function submitForm(){
     name, company, phone,
     birthdate: document.getElementById('empBirth').value,
     idNumber,
-    package: pkg,
-    subOption,
-    premiumChoice,
-    femaleChoice,
-    dates: empDates,
+    package: onlyDepMode ? '' : pkg,
+    subOption: onlyDepMode ? '' : subOption,
+    premiumChoice: onlyDepMode ? '' : premiumChoice,
+    femaleChoice: onlyDepMode ? '' : femaleChoice,
+    clothesSize: onlyDepMode ? '' : clothesSize,
+    meal: onlyDepMode ? '' : meal,
+    dates: onlyDepMode ? [] : empDates,
     note: document.getElementById('empNote').value.trim(),
-    addOns: collectAddons(document.getElementById('empAddonWrap')),
+    addOns: onlyDepMode ? {items:[],total:0} : collectAddons(document.getElementById('empAddonWrap')),
     dependents,
+    onlyDependentMode: onlyDepMode,
     submittedAt: new Date().toISOString(),
     syncedToNotion: false
   };
@@ -751,8 +860,14 @@ async function submitForm(){
 
     await loadDateCounts();
 
-    document.getElementById('successMsg').style.display = 'block';
+    showToast('✓ 已收到您的報名資料，感謝填寫！', 'success');
     document.querySelectorAll('#tab-form input, #tab-form select, #tab-form textarea').forEach(i=>i.value='');
+    document.getElementById('onlyDepMode').checked = false;
+    document.getElementById('empCompanyField').style.display = 'block';
+    document.getElementById('empIdRow').style.display = 'grid';
+    document.getElementById('empHealthFieldsWrap').style.display = 'block';
+    document.getElementById('empDateCard').style.display = 'block';
+    document.getElementById('empAddonCard').style.display = 'block';
     document.getElementById('empSubOptionWrap').style.display = 'none';
     document.getElementById('empAnesthesiaHint').style.display = 'none';
     document.getElementById('empC13ImageWrap').style.display = 'none';
@@ -767,8 +882,7 @@ async function submitForm(){
     renderEmpDateTrio();
     window.scrollTo({top:0, behavior:'smooth'});
   }catch(e){
-    hint.textContent = '送出失敗，請稍後再試（' + e.message + '）';
-    hint.style.color = 'var(--alert)';
+    showToast('送出失敗，請稍後再試（' + e.message + '）', 'error');
   }finally{
     btn.disabled = false; btn.textContent = '送出報名';
   }
